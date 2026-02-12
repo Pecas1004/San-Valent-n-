@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leonarys ❤️</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+overflow:hidden;
+color:white;
+background:black;
+}
+
+/* ================= NETFLIX INTRO ================= */
+
+.netflix-intro{
+position:fixed;
+width:100%;
+height:100%;
+background:black;
+display:flex;
+justify-content:center;
+align-items:center;
+z-index:20;
+animation: hideIntro 4s forwards 4s;
+}
+
+.netflix-logo{
+font-size:70px;
+font-weight:bold;
+color:#e50914;
+letter-spacing:8px;
+animation: netflixAnim 4s ease forwards;
+}
+
+@keyframes netflixAnim{
+0%{opacity:0; transform:scale(0.5);}
+40%{opacity:1; transform:scale(1.1);}
+70%{transform:scale(1);}
+100%{opacity:1;}
+}
+
+@keyframes hideIntro{
+to{opacity:0; visibility:hidden;}
+}
+
+/* ================= FONDO FOTO ================= */
+
+.bg{
+position:fixed;
+width:100%;
+height:100%;
+background-image:url("fondo.jpg");
+background-size:cover;
+background-position:center;
+filter:blur(20px) brightness(0.45) contrast(1.1);
+transform:scale(1.1);
+z-index:-3;
+}
+
+.overlay{
+position:fixed;
+width:100%;
+height:100%;
+background:radial-gradient(circle at center,
+rgba(255,0,60,0.25),
+rgba(0,0,0,0.85));
+z-index:-2;
+}
+
+.vignette{
+position:fixed;
+width:100%;
+height:100%;
+background:radial-gradient(circle,
+rgba(0,0,0,0) 60%,
+rgba(0,0,0,0.9) 100%);
+z-index:-1;
+}
+
+/* ================= CONTENIDO ================= */
+
+.main{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:25px;
+}
+
+.name{
+font-size:55px;
+font-weight:bold;
+background:linear-gradient(90deg,#ffffff,#ff9acb,#ffffff);
+background-size:200% auto;
+color:transparent;
+background-clip:text;
+-webkit-background-clip:text;
+animation:shine 3s linear infinite;
+}
+
+@keyframes shine{
+to{background-position:200% center;}
+}
+
+.message{
+margin-top:20px;
+font-size:18px;
+max-width:520px;
+}
+
+.timer{
+margin-top:15px;
+font-weight:bold;
+font-size:17px;
+}
+
+button{
+margin-top:25px;
+padding:14px 35px;
+border:none;
+border-radius:35px;
+font-size:17px;
+background:linear-gradient(135deg,#ff4da6,#ff0066);
+color:white;
+cursor:pointer;
+box-shadow:0 0 25px rgba(255,0,102,0.7);
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.15);
+}
+
+/* ================= CORAZONES ================= */
+
+.heart{
+position:absolute;
+width:15px;
+height:15px;
+background:#ff1a75;
+transform:rotate(45deg);
+animation:fall linear infinite;
+}
+
+.heart::before,
+.heart::after{
+content:"";
+position:absolute;
+width:15px;
+height:15px;
+background:#ff1a75;
+border-radius:50%;
+}
+
+.heart::before{top:-7px; left:0;}
+.heart::after{left:-7px; top:0;}
+
+@keyframes fall{
+0%{transform:translateY(-10vh) rotate(45deg); opacity:1;}
+100%{transform:translateY(110vh) rotate(45deg); opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="netflix-intro">
+<div class="netflix-logo">LEONARYS</div>
+</div>
+
+<div class="bg"></div>
+<div class="overlay"></div>
+<div class="vignette"></div>
+
+<div class="main">
+
+<div class="name">Para Leonarys ❤️</div>
+
+<div class="message">
+Desde el 11 de abril de 2025 a las 1:30 PM,
+mi vida cambió completamente.
+<br><br>
+Mi amor por ti comenzó hace...
+</div>
+
+<div class="timer">
+<span id="count"></span>
+</div>
+
+<button onclick="aceptar()">¿Quieres ser mi San Valentín?</button>
+
+</div>
+
+<audio id="music" loop>
+<source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+document.body.addEventListener("click", ()=>{
+document.getElementById("music").play();
+},{once:true});
+
+const startDate = new Date("2025-04-11T13:30:00");
+
+function updateTimer(){
+const now = new Date();
+const diff = now - startDate;
+
+const seconds = Math.floor(diff/1000) % 60;
+const minutes = Math.floor(diff/1000/60) % 60;
+const hours = Math.floor(diff/1000/60/60) % 24;
+const days = Math.floor(diff/1000/60/60/24);
+
+document.getElementById("count").innerHTML =
+`${days} días ${hours} horas ${minutes} minutos ${seconds} segundos`;
+}
+
+setInterval(updateTimer,1000);
+updateTimer();
+
+function createHeart(){
+const heart = document.createElement("div");
+heart.className="heart";
+heart.style.left = Math.random()*100 + "vw";
+heart.style.animationDuration = (3+Math.random()*3)+"s";
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),6000);
+}
+
+setInterval(createHeart,250);
+
+function aceptar(){
+alert("Leonarys ❤️ Ahora oficialmente eres mi San Valentín ✨");
+for(let i=0;i<40;i++){createHeart();}
+}
+</script>
+
+</body>
+</html>
